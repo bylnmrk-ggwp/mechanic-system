@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import "tailwindcss";
+
+@custom-variant light (.light &);
+
+@theme {
+  --color-brand-dark: #111111;
+  --color-brand-surface: #1a1a1a;
+  --color-brand-red: #E90100;
+  --color-brand-red-dark: #920D0D;
+  --color-brand-black: #040303;
+  
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+}
+
+@layer base {
+  * {
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+  }
+
+  body {
+    @apply bg-brand-surface text-white;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif !important;
+  }
+
+  /* Dark mode - ensure all text is white */
+  h1, h2, h3, h4, h5, h6, p, span, div, label, button, a {
+    @apply text-white;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+
+  html.light {
+    @apply bg-gray-50;
+  }
+
+  html.light body {
+    @apply bg-gray-50 text-gray-900;
+  }
+
+  /* Light mode text colors - all black */
+  html.light h1,
+  html.light h2,
+  html.light h3,
+  html.light h4,
+  html.light h5,
+  html.light h6,
+  html.light p,
+  html.light span,
+  html.light div,
+  html.light label,
+  html.light button,
+  html.light a {
+    @apply text-black;
+  }
+
+  /* Light mode text opacity variants */
+  html.light .text-white\/50 {
+    @apply text-black/50;
+  }
+
+  html.light .text-white\/40 {
+    @apply text-black/40;
+  }
+
+  html.light .text-white\/30 {
+    @apply text-black/30;
+  }
+
+  html.light .text-white\/20 {
+    @apply text-black/20;
+  }
+
+  html.light .text-white\/10 {
+    @apply text-black/10;
+  }
+
+  html.light .text-white\/70 {
+    @apply text-black/70;
+  }
+
+  html.light .text-white\/80 {
+    @apply text-black/80;
+  }
+}
+
+/* Table styling for light mode */
+html.light table td {
+  @apply text-black;
+}
+
+html.light table thead tr {
+  @apply bg-gray-200 border-gray-300;
+}
+
+html.light table thead th {
+  @apply text-gray-800;
+}
+
+/* Year and Color labels in light mode */
+html.light .text-white\/50 {
+  @apply text-black;
+}
+
+/* Icons in light mode */
+html.light svg {
+  @apply text-gray-700;
+}
+
+/* Keep icons inside colored badges white in light mode */
+html.light span svg {
+  color: #ffffff !important;
+}
+
+/* Term filter buttons in light mode */
+html.light .text-white\/70 {
+  @apply text-black;
+}
+
+/* Sidebar */
+aside {
+  background-color: #111111;
+  border-color: rgba(255,255,255,0.10);
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+aside * {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+html.light aside {
+  @apply bg-white border-gray-200;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+html.light aside * {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* Navigation items */
+.nav-item {
+  @apply text-white/50 hover:bg-white/5 hover:text-white;
+}
+
+html.light .nav-item {
+  @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+}
+
+.nav-item.active {
+  @apply bg-brand-red text-white;
+}
+
+html.light .nav-item.active {
+  @apply bg-brand-red text-white;
+}
+
+/* Glass card */
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+}
+
+html.light .glass-card {
+  @apply bg-white/40 backdrop-blur-md border border-gray-200 rounded-2xl;
+}
+
+/* Modal card – solid background, no transparency */
+.modal-card {
+  background-color: #0f0f1a;
+  @apply border border-white/10 rounded-2xl;
+}
+
+html.light .modal-card {
+  @apply bg-white border border-gray-200 rounded-2xl;
+}
+
+/* Buttons */
+.btn-primary {
+  @apply bg-brand-red hover:bg-brand-red-dark text-white font-bold py-2 px-6 rounded-lg transition-all active:scale-95 disabled:opacity-50;
+}
+
+html.light .btn-primary {
+  @apply bg-brand-red hover:bg-brand-red-dark text-white font-bold py-2 px-6 rounded-lg transition-all active:scale-95 disabled:opacity-50;
+}
+
+.btn-outline {
+  @apply border-2 border-brand-red text-brand-red hover:bg-brand-red hover:text-white font-bold py-2 px-6 rounded-lg transition-all;
+}
+
+/* Input fields */
+input, textarea, select {
+  @apply bg-white/5 border-white/10 text-white;
+}
+
+html.light input,
+html.light textarea,
+html.light select {
+  @apply bg-white border-gray-300 text-gray-900;
+}
+
+input::placeholder, textarea::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  @apply text-gray-500;
+}
+
+/* ── Light mode: all generic buttons → gray bg + red text ── */
+html.light button {
+  background-color: #e5e7eb; /* gray-200 */
+  color: #E90100;
+}
+
+html.light button:hover {
+  background-color: #d1d5db; /* gray-300 */
+}
+
+/* Keep primary buttons red */
+html.light .btn-primary,
+html.light .btn-primary:hover,
+html.light .nav-item.active,
+html.light .nav-item.active:hover {
+  background-color: #E90100 !important;
+  color: #ffffff !important;
+}
+
+html.light .btn-primary:hover {
+  background-color: #920D0D !important;
+}
+
+/* Keep status/badge colored buttons their own color */
+html.light button.bg-green-500,
+html.light button.bg-blue-600,
+html.light button.bg-yellow-400 {
+  color: #ffffff !important;
+}
+
+/* Cancel / destructive button */
+html.light button[class*="red-400"],
+html.light button[class*="red-500"] {
+  background-color: #fee2e2 !important;
+  color: #E90100 !important;
+  border-color: #fca5a5 !important;
+}
+
+/* Cancel buttons in light mode */
+html.light button:has-text("Cancel") {
+  @apply text-black;
+}
+
+/* Queue grid card labels in light mode */
+html.light .dark-label {
+  @apply text-black/70;
+}
+
+html.light .light-label {
+  @apply !text-gray-500;
+}
+
+html.light .bg-white\/5:not(.btn-primary) {
+  @apply text-black;
+}
+
+/* Background opacity variants */
+html.light .bg-white\/5 {
+  @apply bg-gray-100;
+}
+
+html.light .bg-white\/10 {
+  @apply bg-gray-200;
+}
+
+html.light .bg-white\/20 {
+  @apply bg-gray-300;
+}
+
+html.light .border-white\/10 {
+  @apply border-gray-200;
+}
+
+html.light .border-white\/5 {
+  @apply border-gray-100;
+}
+
+/* Priority badge in light mode */
+html.light .bg-yellow-400\/10 {
+  background-color: #fef9c3;
+}
+html.light .text-yellow-400 {
+  color: #ca8a04;
+}
+html.light .border-yellow-400\/20 {
+  border-color: #fde047;
+}
+
+/* Blue badge in light mode */
+html.light .bg-blue-400\/10 {
+  background-color: #dbeafe;
+}
+html.light .border-blue-400\/20 {
+  border-color: #93c5fd;
+}
+html.light .text-blue-400 {
+  color: #2563eb;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background-color: #040303;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(233,1,0,0.5);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #E90100;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background-color: #f3f4f6;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 9999px;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
